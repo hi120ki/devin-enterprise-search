@@ -9,7 +9,8 @@ Accepts natural language queries and finds relevant repositories using vector si
 ## Architecture
 
 - **Batch Indexing** (`cmd/batch`): Fetches repository documentation via Devin Wiki MCP, generates vector embeddings, and stores them in S3 Vectors
-- **Search** (`cmd/search`): Translates user queries into embeddings, performs similarity search, and generates AI-powered answers
+- **Search Server** (`cmd/server`): Web UI that accepts queries, performs vector similarity search, and generates AI-powered answers
+- **Search CLI** (`cmd/search`): Command-line interface for quick searches
 
 ## Tech Stack
 
@@ -35,12 +36,16 @@ Copy `.env.example` or create a `.env` file with the required environment variab
 ```bash
 # Build
 go build -o bin/batch ./cmd/batch
+go build -o bin/server ./cmd/server
 go build -o bin/search ./cmd/search
 
 # Run batch indexing
 go run ./cmd/batch
 
-# Run search
+# Run search server
+go run ./cmd/server
+
+# Run search CLI
 go run ./cmd/search "your search query"
 ```
 
